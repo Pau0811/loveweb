@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Letters 💌</title>
+  <link rel="stylesheet" href="DESIGN.css">
+</head>
+<body>
+  
+
+  <div id="hearts"></div>
+
+  <div class="container">
+    <h1 class="glow">Letters for You 💌</h1>
+
+    <div class="letter fade-slide">
+      <h2>Dear Love,</h2>
+      <p>
+        From the moment I met you, my life has been filled with joy.  
+        Every day with you feels like a blessing.  
+        I just want to remind you how much I love you, forever and always. ❤️
+      </p>
+    </div>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+      <a href="GALLERY.html">📸 Memories</a>
+      <a href="MESSAGE.html">🌹 Message</a>
+      <a href="special.html">🌹 20TH</a>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+ <!-- Background Music -->
+<audio id="bg-music" autoplay loop>
+  <source src="music/New West - Those Eyes.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bg-music");
+
+// Save music time before leaving page
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+
+// Resume music at saved time
+window.addEventListener("load", () => {
+  let savedTime = localStorage.getItem("musicTime");
+  if (savedTime) {
+    music.currentTime = savedTime;
+    music.play();
+  }
+});
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const music = document.getElementById("bg-music");
+
+    // Try to play immediately (for desktop browsers)
+    music.play().catch(() => {
+      // If autoplay is blocked, show a play button
+      let btn = document.createElement("button");
+      btn.innerText = "💖 Tap to Play Music";
+      btn.style.position = "fixed";
+      btn.style.bottom = "100px";
+      btn.style.left = "50%";
+      btn.style.transform = "translateX(-50%)";
+      btn.style.padding = "12px 25px";
+      btn.style.fontSize = "18px";
+      btn.style.background = "#ff4d6d";
+      btn.style.color = "#fff";
+      btn.style.border = "none";
+      btn.style.borderRadius = "10px";
+      btn.style.boxShadow = "0 4px 10px rgba(0,0,0,0.3)";
+      btn.style.cursor = "pointer";
+      btn.style.zIndex = "9999";
+
+      document.body.appendChild(btn);
+
+      btn.addEventListener("click", () => {
+        music.play();
+        btn.remove();
+      });
+    });
+  });
+</script>
